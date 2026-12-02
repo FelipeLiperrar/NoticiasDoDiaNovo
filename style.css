@@ -177,7 +177,7 @@ background: linear-gradient(90deg, rgba(179, 74, 21, 1) 0%, rgba(181, 31, 31, 1)
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: all 0.2 ease;
+    transition: all 0.2s ease;
 }
 .btn-like:hover {
     border-color: #792323ff;
@@ -187,7 +187,7 @@ background: linear-gradient(90deg, rgba(179, 74, 21, 1) 0%, rgba(181, 31, 31, 1)
 .divisor-interacao {
     margin: 15px 0;
     border: 0;
-    border-top: 1px sold #ccc;
+    border-top: 1px solid #ccc;
 }
 .bloco-comentarios h4 {
     margin: 0 0 12px 0;
@@ -207,7 +207,7 @@ background: linear-gradient(90deg, rgba(179, 74, 21, 1) 0%, rgba(181, 31, 31, 1)
     font-size: 14px;
     box-sizing: border-box;
 }
-.input-autor:focus, input-texto:focus {
+.input-autor:focus, .input-texto:focus {
     outline: none;
     border-color:rgb(131, 17, 17);
     box-shadow: 0 0 0 2px rgba(0,0,0,0.2);
@@ -224,7 +224,7 @@ background: linear-gradient(90deg, rgba(179, 74, 21, 1) 0%, rgba(181, 31, 31, 1)
     font-size: 14px;
     transition: background-color 0.2s;
 }
-.btm-enviar:hover {
+.btn-enviar:hover {
     background-color: #dfa690
 }
 .item-comentario {
@@ -268,6 +268,18 @@ background: linear-gradient(90deg, rgba(179, 74, 21, 1) 0%, rgba(181, 31, 31, 1)
 }
 .btn-like.curtido .contador-likes{
     color: rgb(196, 64, 64);
+}
+.clima-widget {
+    margin-left: auto; /* Empurra o clima e o botão de tema para a direita */
+    background: rgba(255, 255, 255, 0.12);
+    border: 0px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
 body.darkTheme{

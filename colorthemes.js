@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     carregarLikes();
     carregarComentarios();
+    carregarClima();
 });
 
 const listaMaterias = ["materia-principal", "materia1", "materia2"];
@@ -37,7 +38,7 @@ function gerenciarLikes(idMateria, btnClicado){
     let jaCurtiu = localStorage.getItem(`db_userLike_${idMateria}`) === "true";
 
     const icone = btnClicado.querySelector(".icone-coracao");
-    const contador = btnClicado.querySelector(".contador-like");
+    const contador = btnClicado.querySelector(".contador-likes");
 
     if(!jaCurtiu){
         totalLikes +=1;
@@ -98,9 +99,9 @@ function salvarComentario(idMateria, formElement){
     inputAutor.value = "";
     inputTexto.value = "";
 
-    const blocoMateria = formElement.closeset(".materia-completa");
-    const containerLista = blocoMateria.querySelector(".lista-comentarios")
-
+    const blocoMateria = formElement.closest(".materia-completa");
+    const containerLista = blocoMateria.querySelector(".lista-comentarios");
+    desenharComentarios(containerLista, listaComentarios);
 }
 
 function desenharComentarios(container, lista){
@@ -125,7 +126,7 @@ function desenharComentarios(container, lista){
 
         const spanHora = document.createElement("span");
         spanHora.classList.add("tempo-comentario");
-        spanHora.textContent = 'às ${item.hora}';
+        spanHora.textContent = `às ${item.hora}`;
 
         card.append(strongAutor, pTexto, spanHora);
         container.appendChild(card);
@@ -144,5 +145,26 @@ function trocarTema(){
         icone.innerText = "☀︎"; 
     }else{
         icone.innerText = "⏾";
+    }
+}
+
+
+// CLIMA
+
+async function carregarClima(){
+    const url = "https://api.open-meteo.com/v1/forecast?latitude=-21.1356&longitude=-44.2617&current=temperature_2m&forecast_days=1"
+    const spanTemp = document.getElementById("temperatura");
+
+    if(!spanTemp) return;
+
+    try{
+        const resposta = await fetch(url);
+
+        const dados = await resposta.json();
+        const tempAtual = dados.current.temperature_2m;
+        spanTemp.innerText = `São João del-Rei/MG ${tempAtual}°C 🌡️`;
+    }catch(erro){
+        console.log(erro);
+        spanTemp.innerText = "indisponível";
     }
 }
